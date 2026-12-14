@@ -6,7 +6,7 @@ The 40,282-byte raw VM image was transformed and compared with an in-process rea
 
 ## VM replay
 
-A separate decoded image (SHA-256 `b70011b5c122c5b5282f8f4701f80d0e079398a69d4a492dce7f7bda4843b441`) was replayed against a paired host log. The VM completed three invocations, consumed 219/219 calls, and matched every invocation result without ignoring PCs or values. The two images above have different digests and must not be conflated. A changed log with the same call count failed at call 160 on a URL argument; exact call count was insufficient.
+A separate decoded image (SHA-256 `b70011b5c122c5b5282f8f4701f80d0e079398a69d4a492dce7f7bda4843b441`) was replayed against a paired host log. The VM completed three invocations, consumed 219/219 calls, and matched every invocation result without ignoring PCs or values. The two images above have different digests and must not be conflated. A changed log with the same call count failed at event sequence 160 (the 156th host call) on a URL argument; exact call count was insufficient.
 
 ## Signal records and protobuf layout
 

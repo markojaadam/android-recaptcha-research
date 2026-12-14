@@ -1,0 +1,775 @@
+{
+  "schema": 1,
+  "selector_count": 89,
+  "variant_count": 66,
+  "source_sha256": {
+    "catalog": "34d8cd0fad974175a8a4f15fe980ee96e8a3246fd631624c61e7ecb27eaea2a6",
+    "semantics": "5650d5e40681dcf99645e03dfeac3c263ed3baab01c8405b50d427ee668c7518"
+  },
+  "variants": [
+    {
+      "family": "zzo",
+      "variant": 0,
+      "selectors": [
+        -7,
+        -84
+      ],
+      "mnemonic": "add_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push Java-long a + b"
+    },
+    {
+      "family": "zzo",
+      "variant": 1,
+      "selectors": [
+        -54
+      ],
+      "mnemonic": "add_double",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push double a + b"
+    },
+    {
+      "family": "zzo",
+      "variant": 2,
+      "selectors": [
+        -34,
+        -70
+      ],
+      "mnemonic": "concat_typed",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop two zzv values and concatenate them"
+    },
+    {
+      "family": "zzo",
+      "variant": 3,
+      "selectors": [
+        -56
+      ],
+      "mnemonic": "push_nulls",
+      "operands": [
+        "svarint"
+      ],
+      "category": "reader",
+      "summary": "read count; push count null wrappers"
+    },
+    {
+      "family": "zzo",
+      "variant": 4,
+      "selectors": [
+        -48,
+        -89
+      ],
+      "mnemonic": "and_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push Java-long a & b"
+    },
+    {
+      "family": "zzo",
+      "variant": 5,
+      "selectors": [
+        -14,
+        -30
+      ],
+      "mnemonic": "bitwise_not_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop value; push Java-long value XOR -1"
+    },
+    {
+      "family": "zzo",
+      "variant": 6,
+      "selectors": [
+        -60,
+        -75
+      ],
+      "mnemonic": "or_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push Java-long a | b"
+    },
+    {
+      "family": "zzo",
+      "variant": 7,
+      "selectors": [
+        -45,
+        -79
+      ],
+      "mnemonic": "xor_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push Java-long a ^ b"
+    },
+    {
+      "family": "zzo",
+      "variant": 8,
+      "selectors": [
+        -18,
+        -83
+      ],
+      "mnemonic": "call_indirect",
+      "operands": [],
+      "category": "control",
+      "summary": "pop target PC; push return frame (return PC, stack base 0, parent base); jump"
+    },
+    {
+      "family": "zzo",
+      "variant": 9,
+      "selectors": [
+        -13,
+        -32
+      ],
+      "mnemonic": "invoke_reflect",
+      "operands": [],
+      "category": "reflection",
+      "summary": "pop result-mode, argument list, receiver/constructor descriptor, and Method; invoke reflectively"
+    },
+    {
+      "family": "zzo",
+      "variant": 10,
+      "selectors": [
+        -63
+      ],
+      "mnemonic": "xor_zzn",
+      "operands": [],
+      "category": "crypto",
+      "summary": "pop seed, 16-byte key, payload; XOR payload with a new zzn stream"
+    },
+    {
+      "family": "zzo",
+      "variant": 11,
+      "selectors": [
+        -88
+      ],
+      "mnemonic": "divide_double",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop divisor, dividend; push dividend / divisor"
+    },
+    {
+      "family": "zzo",
+      "variant": 12,
+      "selectors": [
+        -47,
+        -85
+      ],
+      "mnemonic": "divide_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop divisor, dividend; push Java-long dividend / divisor"
+    },
+    {
+      "family": "zzo",
+      "variant": 13,
+      "selectors": [
+        -39,
+        -62
+      ],
+      "mnemonic": "drop",
+      "operands": [],
+      "category": "stack",
+      "summary": "discard the top stack value"
+    },
+    {
+      "family": "zzo",
+      "variant": 14,
+      "selectors": [
+        -23,
+        -42
+      ],
+      "mnemonic": "load_relative",
+      "operands": [],
+      "category": "stack",
+      "summary": "pop relative offset; duplicate that stack entry"
+    },
+    {
+      "family": "zzo",
+      "variant": 15,
+      "selectors": [
+        -61
+      ],
+      "mnemonic": "load_frame_relative_dynamic",
+      "operands": [],
+      "category": "frame",
+      "summary": "pop displacement; duplicate stack entry addressed from the current call-frame base"
+    },
+    {
+      "family": "zzo",
+      "variant": 16,
+      "selectors": [
+        -21
+      ],
+      "mnemonic": "load_frame_relative",
+      "operands": [
+        "svarint"
+      ],
+      "category": "frame",
+      "summary": "read displacement; duplicate stack entry addressed from current call-frame base"
+    },
+    {
+      "family": "zzo",
+      "variant": 17,
+      "selectors": [
+        -25
+      ],
+      "mnemonic": "equals_typed",
+      "operands": [],
+      "category": "typed",
+      "summary": "compare two typed values for equality; push 1 or 0"
+    },
+    {
+      "family": "zzo",
+      "variant": 18,
+      "selectors": [
+        -3
+      ],
+      "mnemonic": "resolve_class",
+      "operands": [],
+      "category": "reflection",
+      "summary": "pop class-name string; resolve primitive or Class.forName"
+    },
+    {
+      "family": "zzo",
+      "variant": 19,
+      "selectors": [
+        -10
+      ],
+      "mnemonic": "resolve_method",
+      "operands": [],
+      "category": "reflection",
+      "summary": "pop parameter-type list, method name, Class; push reflected Method"
+    },
+    {
+      "family": "zzo",
+      "variant": 20,
+      "selectors": [
+        -67
+      ],
+      "mnemonic": "index_typed",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop index, fallback, collection/string value; push indexed element with negative-index support"
+    },
+    {
+      "family": "zzp",
+      "variant": 0,
+      "selectors": [
+        -28
+      ],
+      "mnemonic": "jump_if_true",
+      "operands": [],
+      "category": "control",
+      "summary": "pop target PC then condition; jump when condition != 0"
+    },
+    {
+      "family": "zzp",
+      "variant": 1,
+      "selectors": [
+        -29
+      ],
+      "mnemonic": "list_insert",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop index, value, list; insert value and push mutated list"
+    },
+    {
+      "family": "zzp",
+      "variant": 2,
+      "selectors": [
+        -24
+      ],
+      "mnemonic": "jump_if_false",
+      "operands": [],
+      "category": "control",
+      "summary": "pop target PC then condition; jump when condition == 0"
+    },
+    {
+      "family": "zzp",
+      "variant": 3,
+      "selectors": [
+        -12
+      ],
+      "mnemonic": "list_size",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop list; push its size"
+    },
+    {
+      "family": "zzp",
+      "variant": 4,
+      "selectors": [
+        -76
+      ],
+      "mnemonic": "blob_length",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop zzv/blob value; push underlying byte length"
+    },
+    {
+      "family": "zzp",
+      "variant": 5,
+      "selectors": [
+        -43
+      ],
+      "mnemonic": "log_double",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop double; push Math.log(value)"
+    },
+    {
+      "family": "zzp",
+      "variant": 6,
+      "selectors": [
+        -65,
+        -66
+      ],
+      "mnemonic": "logical_and",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop two integer truth values; push 1 iff both are nonzero"
+    },
+    {
+      "family": "zzp",
+      "variant": 7,
+      "selectors": [
+        -11
+      ],
+      "mnemonic": "logical_not",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop integer truth value; push 1 iff it is zero"
+    },
+    {
+      "family": "zzp",
+      "variant": 8,
+      "selectors": [
+        -19,
+        -72
+      ],
+      "mnemonic": "logical_or",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop two integer truth values; push 1 unless both are zero"
+    },
+    {
+      "family": "zzp",
+      "variant": 9,
+      "selectors": [
+        -27
+      ],
+      "mnemonic": "less_than_typed",
+      "operands": [],
+      "category": "typed",
+      "summary": "compare two typed values with zzan(false); push compare < 0"
+    },
+    {
+      "family": "zzp",
+      "variant": 10,
+      "selectors": [
+        -71
+      ],
+      "mnemonic": "clone_vm_context",
+      "operands": [],
+      "category": "control",
+      "summary": "pop target PC; clone the current stack into a new VM context and push a zzr handle"
+    },
+    {
+      "family": "zzp",
+      "variant": 11,
+      "selectors": [
+        -53
+      ],
+      "mnemonic": "cast_value",
+      "operands": [],
+      "category": "reflection",
+      "summary": "pop target Class and value; convert value to that class"
+    },
+    {
+      "family": "zzp",
+      "variant": 12,
+      "selectors": [
+        -16,
+        -86
+      ],
+      "mnemonic": "modulo_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop divisor, dividend; push Java-long dividend % divisor"
+    },
+    {
+      "family": "zzp",
+      "variant": 13,
+      "selectors": [
+        -33
+      ],
+      "mnemonic": "multiply_double",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push double a * b"
+    },
+    {
+      "family": "zzp",
+      "variant": 14,
+      "selectors": [
+        -37
+      ],
+      "mnemonic": "multiply_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push Java-long a * b"
+    },
+    {
+      "family": "zzp",
+      "variant": 15,
+      "selectors": [
+        -8
+      ],
+      "mnemonic": "make_list",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop count; pop that many wrappers, reverse, and push list"
+    },
+    {
+      "family": "zzp",
+      "variant": 16,
+      "selectors": [
+        -9
+      ],
+      "mnemonic": "pow_double",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop exponent then base; push Math.pow(exponent, base) in decompiled pop order"
+    },
+    {
+      "family": "zzp",
+      "variant": 17,
+      "selectors": [
+        -74,
+        -80
+      ],
+      "mnemonic": "push_null",
+      "operands": [],
+      "category": "stack",
+      "summary": "push null"
+    },
+    {
+      "family": "zzp",
+      "variant": 18,
+      "selectors": [
+        -40
+      ],
+      "mnemonic": "push_double_le",
+      "operands": [
+        "blob_64"
+      ],
+      "category": "reader",
+      "summary": "read fixed 64-bit blob, little-endian; push Double.longBitsToDouble"
+    },
+    {
+      "family": "zzp",
+      "variant": 19,
+      "selectors": [
+        -1
+      ],
+      "mnemonic": "push_sint",
+      "operands": [
+        "svarint"
+      ],
+      "category": "reader",
+      "summary": "read ZigZag varint and push signed long"
+    },
+    {
+      "family": "zzp",
+      "variant": 20,
+      "selectors": [
+        -38
+      ],
+      "mnemonic": "push_bytes",
+      "operands": [
+        "svarint",
+        "blob_bits"
+      ],
+      "category": "reader",
+      "summary": "read bit length, require nonnegative byte alignment, then read bytes"
+    },
+    {
+      "family": "zzq",
+      "variant": "-1",
+      "selectors": [
+        -46,
+        -49
+      ],
+      "mnemonic": "push_const_minus_1",
+      "operands": [],
+      "category": "constant",
+      "summary": "push signed long constant -1"
+    },
+    {
+      "family": "zzq",
+      "variant": "-2",
+      "selectors": [
+        -5,
+        -55
+      ],
+      "mnemonic": "push_const_minus_2",
+      "operands": [],
+      "category": "constant",
+      "summary": "push signed long constant -2"
+    },
+    {
+      "family": "zzq",
+      "variant": "0",
+      "selectors": [
+        -58,
+        -73
+      ],
+      "mnemonic": "push_const_0",
+      "operands": [],
+      "category": "constant",
+      "summary": "push signed long constant 0"
+    },
+    {
+      "family": "zzq",
+      "variant": "1",
+      "selectors": [
+        -41,
+        -44
+      ],
+      "mnemonic": "push_const_1",
+      "operands": [],
+      "category": "constant",
+      "summary": "push signed long constant 1"
+    },
+    {
+      "family": "zzq",
+      "variant": "2",
+      "selectors": [
+        -20,
+        -51
+      ],
+      "mnemonic": "push_const_2",
+      "operands": [],
+      "category": "constant",
+      "summary": "push signed long constant 2"
+    },
+    {
+      "family": "zzq",
+      "variant": "3",
+      "selectors": [
+        -15,
+        -82
+      ],
+      "mnemonic": "push_const_3",
+      "operands": [],
+      "category": "constant",
+      "summary": "push signed long constant 3"
+    },
+    {
+      "family": "zzq",
+      "variant": "4",
+      "selectors": [
+        -17,
+        -69
+      ],
+      "mnemonic": "push_const_4",
+      "operands": [],
+      "category": "constant",
+      "summary": "push signed long constant 4"
+    },
+    {
+      "family": "zzq",
+      "variant": "7",
+      "selectors": [
+        -59,
+        -64
+      ],
+      "mnemonic": "push_const_7",
+      "operands": [],
+      "category": "constant",
+      "summary": "push signed long constant 7"
+    },
+    {
+      "family": "zzs",
+      "variant": 0,
+      "selectors": [
+        -52
+      ],
+      "mnemonic": "return_frame",
+      "operands": [],
+      "category": "control",
+      "summary": "unwind the top call frame and restore its return PC/base"
+    },
+    {
+      "family": "zzs",
+      "variant": 1,
+      "selectors": [
+        -36
+      ],
+      "mnemonic": "list_remove",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop index and list; remove indexed element; push mutated list"
+    },
+    {
+      "family": "zzs",
+      "variant": 2,
+      "selectors": [
+        -35
+      ],
+      "mnemonic": "append_serialized",
+      "operands": [],
+      "category": "serialization",
+      "summary": "pop typed value and byte buffer; append value serialization"
+    },
+    {
+      "family": "zzs",
+      "variant": 3,
+      "selectors": [
+        -2
+      ],
+      "mnemonic": "append_varint",
+      "operands": [],
+      "category": "serialization",
+      "summary": "pop integer and byte buffer; append protobuf varint"
+    },
+    {
+      "family": "zzs",
+      "variant": 4,
+      "selectors": [
+        -57
+      ],
+      "mnemonic": "store_frame_relative",
+      "operands": [
+        "svarint"
+      ],
+      "category": "frame",
+      "summary": "read displacement; pop value and store into call-frame-relative slot"
+    },
+    {
+      "family": "zzs",
+      "variant": 5,
+      "selectors": [
+        -68
+      ],
+      "mnemonic": "shift_left_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop value, distance; push Java-long value << distance"
+    },
+    {
+      "family": "zzs",
+      "variant": 6,
+      "selectors": [
+        -81
+      ],
+      "mnemonic": "unsigned_shift_right_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop value, distance; push Java-long value >>> distance"
+    },
+    {
+      "family": "zzs",
+      "variant": 7,
+      "selectors": [
+        -6
+      ],
+      "mnemonic": "subtract_double",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push double a - b"
+    },
+    {
+      "family": "zzs",
+      "variant": 8,
+      "selectors": [
+        -78
+      ],
+      "mnemonic": "subtract_long",
+      "operands": [],
+      "category": "numeric",
+      "summary": "pop a, pop b; push Java-long a - b"
+    },
+    {
+      "family": "zzs",
+      "variant": 9,
+      "selectors": [
+        -77
+      ],
+      "mnemonic": "swap_relative",
+      "operands": [],
+      "category": "stack",
+      "summary": "pop offset and value; exchange value with stack-relative slot"
+    },
+    {
+      "family": "zzs",
+      "variant": 10,
+      "selectors": [
+        -50
+      ],
+      "mnemonic": "swap_frame_relative_dynamic",
+      "operands": [],
+      "category": "frame",
+      "summary": "pop displacement and value; exchange with current-frame-relative slot"
+    },
+    {
+      "family": "zzs",
+      "variant": 11,
+      "selectors": [
+        -22
+      ],
+      "mnemonic": "swap_frame_relative",
+      "operands": [
+        "svarint"
+      ],
+      "category": "frame",
+      "summary": "read displacement; pop value; exchange with current-frame-relative slot and push prior value"
+    },
+    {
+      "family": "zzs",
+      "variant": 12,
+      "selectors": [
+        -87
+      ],
+      "mnemonic": "move_relative_to_top",
+      "operands": [],
+      "category": "stack",
+      "summary": "pop offset; remove the addressed stack value and push it on top"
+    },
+    {
+      "family": "zzs",
+      "variant": 13,
+      "selectors": [
+        -31
+      ],
+      "mnemonic": "call_direct",
+      "operands": [],
+      "category": "control",
+      "summary": "pop target PC and new stack base; push return frame; jump"
+    },
+    {
+      "family": "zzs",
+      "variant": 14,
+      "selectors": [
+        -26
+      ],
+      "mnemonic": "rewrap_object",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop raw object wrapper and push alternate object wrapper"
+    },
+    {
+      "family": "zzs",
+      "variant": 15,
+      "selectors": [
+        -4
+      ],
+      "mnemonic": "unpack_list",
+      "operands": [],
+      "category": "typed",
+      "summary": "pop list wrapper and push each element in iteration order"
+    }
+  ]
+}

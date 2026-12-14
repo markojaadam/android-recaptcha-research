@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "raw_header": {
+    "length": 40282,
+    "sha256": "b5e3b2f02ac1a9d9095c3e9bf884e0f08987936ba44479e522b8c6e5859dc241",
+    "magic": "0x0005c7a6",
+    "format": "0x04b518e1",
+    "transform_parameter": "0x6fee07e0",
+    "compatible_with_documented_build": true
+  },
+  "decoded_length": 40282,
+  "decoded_sha256": "8d17f1b996309d0c63cdf1d9059ebf9f4074291f66f8456070f4fe7e6802e252"
+}

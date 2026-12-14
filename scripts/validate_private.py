@@ -14,7 +14,8 @@ OUT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "src-orig"
 PROJECT = SRC / "consistent_flow_project_type1"
 sys.path.insert(0, str(OUT / "src"))
-from recaptcha_research.cli import digest, host_log_summary, isa_summary, vm_header  # noqa: E402
+from recaptcha_research.cli import digest, isa_summary, vm_header  # noqa: E402
+from private_host_replay import controls  # noqa: E402
 
 
 def command(args: list[str]) -> subprocess.CompletedProcess:
@@ -24,10 +25,16 @@ def command(args: list[str]) -> subprocess.CompletedProcess:
 
 def main() -> int:
     findings = []
+    exported = command([sys.executable, str(OUT / "scripts" / "prepare_public_evidence.py"), "--check"])
+    public = command([sys.executable, str(OUT / "scripts" / "validate_public.py")])
+    findings.append({"check": "published_derived_evidence_matches_corpus",
+        "status": "PUBLIC_REPRODUCED" if exported.returncode == public.returncode == 0 else "FAILED",
+        "result": {"private_projection_check_exit": exported.returncode,
+                   "public_validator_exit": public.returncode}})
     catalog = PROJECT / "fixed_vm_isa.json"
     semantics = PROJECT / "opcode_semantics.json"
     result = isa_summary(catalog, semantics)
-    findings.append({"check": "fixed_build_isa_catalog", "status": "REPRODUCED" if
+    findings.append({"check": "fixed_build_isa_catalog", "status": "PRIVATE_REPRODUCED" if
         result["selector_count"] == 89 and result["variant_count"] == 66 and
         result["semantic_selector_coverage"] else "FAILED", "inputs":
         {str(p.relative_to(ROOT)): digest(p) for p in (catalog, semantics)}, "result":
@@ -40,7 +47,7 @@ def main() -> int:
         args = [sys.executable, str(PROJECT / "vmtool.py"), "decode-raw", str(raw), str(decoded)]
         run = command(args)
         equal = run.returncode == 0 and decoded.exists() and digest(decoded) == digest(expected)
-        findings.append({"check": "raw_vm_reader_exact_bytes", "status": "REPRODUCED" if equal else "FAILED",
+        findings.append({"check": "raw_vm_reader_exact_bytes", "status": "PRIVATE_REPRODUCED" if equal else "FAILED",
             "command": "python3 vmtool.py decode-raw <raw-vm> <temporary-output>",
             "inputs": {str(p.relative_to(ROOT)): digest(p) for p in (raw, expected)},
             "result": {"exit_code": run.returncode, "decoded_sha256": digest(decoded) if decoded.exists() else None,
@@ -58,7 +65,7 @@ def main() -> int:
         ok = (run.returncode == 0 and payload.get("ok") is True and
               payload.get("host_calls_consumed") == 219 and
               all(i.get("result_matches") for i in payload.get("invocations", [])))
-        findings.append({"check": "fixed_vm_host_replay", "status": "REPRODUCED" if ok else "FAILED",
+        findings.append({"check": "fixed_vm_host_replay", "status": "PRIVATE_REPRODUCED" if ok else "FAILED",
             "command": "python3 vmtool.py replay-host-trace <decoded-vm> <original-host-log> --require-all-calls",
             "inputs": {str(p.relative_to(ROOT)): digest(p) for p in (vm, trace)},
             "result": {"exit_code": run.returncode, "invocation_steps":
@@ -67,11 +74,11 @@ def main() -> int:
                 "results_equal": [i.get("result_matches") for i in payload.get("invocations", [])]}})
 
     altered = SRC / "vm_offline_project_hostcalls" / "vm_host_calls.log"
-    findings.append({"check": "renamed_host_log_regression", "status": "OBSERVED",
-        "inputs": {str(p.relative_to(ROOT)): digest(p) for p in (trace, altered)},
-        "result": {"original": host_log_summary(trace)["event_counts"],
-                   "renamed": host_log_summary(altered)["event_counts"],
-                   "content_differs": digest(trace) != digest(altered)}})
+    negative = controls()
+    findings.append({"check": "altered_host_negative_control",
+        "status": negative["status"],
+        "inputs": {str(p.relative_to(ROOT)): digest(p) for p in (vm, trace, altered)},
+        "result": negative})
 
     mri = SRC / "mri_res.bin"
     mrr = SRC / "mrr_req.bin"
@@ -101,7 +108,7 @@ def main() -> int:
               and records.get("all_ciphertexts_match") is True
               and direct_match
               and rebuilt.exists() and digest(rebuilt) == digest(mrr))
-        findings.append({"check": "paired_type3_21_roundtrip", "status": "REPRODUCED" if ok else "FAILED",
+        findings.append({"check": "paired_type3_21_roundtrip", "status": "PRIVATE_REPRODUCED" if ok else "FAILED",
             "command": "python3 vmtool.py roundtrip-type3 <paired-mri-response> <paired-mrr-request> <temporary-output>",
             "inputs": {str(p.relative_to(ROOT)): digest(p) for p in (mri, mrr)},
             "result": {"exit_code": run.returncode, "records": records.get("count_original"),
@@ -116,10 +123,11 @@ def main() -> int:
     for name in ("trace_8187", "vm_matrix_11", "exact_mrr_11833"):
         findings.append({"check": name, "status": "RECORDED_NOT_RERUN",
                          "reason": "The result was recorded during the investigation; a complete paired rerun remains open."})
-    code = [OUT / "scripts" / "validate.py", OUT / "scripts" / "build_evidence.py",
+    code = [OUT / "scripts" / "validate_private.py", OUT / "scripts" / "private_host_replay.py",
+            OUT / "scripts" / "prepare_public_evidence.py", OUT / "scripts" / "validate_public.py", OUT / "scripts" / "build_evidence.py",
             OUT / "scripts" / "build_catalog.py",
             OUT / "src" / "recaptcha_research" / "cli.py"]
-    manifest = {"schema": 1, "python": sys.version.split()[0], "network_used": False,
+    manifest = {"schema": 2, "python": sys.version.split()[0], "network_used": False,
                 "code_sha256": {str(p.relative_to(OUT)): digest(p) for p in code},
                 "findings": findings}
     private_path = OUT / "private" / "validation_manifest.json"
@@ -143,8 +151,11 @@ def main() -> int:
                                  for name, value in finding["inputs"].items()}
     path = OUT / "reports" / "validation_manifest.json"
     path.write_text(json.dumps(public, indent=2) + "\n")
+    claims = json.loads((OUT / "data" / "claim_status.json").read_text())
+    if claims["claims"] != {item["check"]: item["status"] for item in findings}:
+        raise ValueError("published claim-status map differs from private manifest")
     print(json.dumps({f["check"]: f["status"] for f in findings}, indent=2))
-    return 0 if all(f["status"] != "FAILED" for f in findings) else 1
+    return 0 if all(f["status"] not in ("FAILED", "MISMATCH") for f in findings) else 1
 
 
 if __name__ == "__main__":

@@ -1,17 +1,28 @@
 {
-  "schema": 1,
+  "schema": 2,
   "python": "3.12.3",
   "network_used": false,
   "code_sha256": {
-    "scripts/validate.py": "d3483e2468fc2aed596626b23fe36408d041a4bbada52fd238482111c0b10a03",
+    "scripts/validate_private.py": "b2a534a8bbbbbff76414df159a10f76b71d9074ce37bc8efc1bf9a2aa2d594f3",
+    "scripts/private_host_replay.py": "8141c972e923f7847924c2e09c378813bf11ae2bb728efc14dc5a2558e0bacf1",
+    "scripts/prepare_public_evidence.py": "3895b3866751e2cedeb26a0e4e1fd1821ec7d0651475f61a1db743c53f78e22e",
+    "scripts/validate_public.py": "8b1c1191ff292b78f3838ab81134bad01612c22b37dc3467c940339efe5d2efc",
     "scripts/build_evidence.py": "8cc219500914e18443b52af498683ecb75da6e6402be167b4bc72372a8e5939c",
     "scripts/build_catalog.py": "21ef49c99e92007ea8e0845c55f04d99396d64d803b0b0ebf2bf15feae6add7f",
     "src/recaptcha_research/cli.py": "8ef44869f393f6c00e5c0fc26e6179c4726bd179822304ae51595e21a2f60cfe"
   },
   "findings": [
     {
+      "check": "published_derived_evidence_matches_corpus",
+      "status": "PUBLIC_REPRODUCED",
+      "result": {
+        "private_projection_check_exit": 0,
+        "public_validator_exit": 0
+      }
+    },
+    {
       "check": "fixed_build_isa_catalog",
-      "status": "REPRODUCED",
+      "status": "PRIVATE_REPRODUCED",
       "inputs": {
         "fixed_build_catalog": "34d8cd0fad974175a8a4f15fe980ee96e8a3246fd631624c61e7ecb27eaea2a6",
         "fixed_build_semantics": "5650d5e40681dcf99645e03dfeac3c263ed3baab01c8405b50d427ee668c7518"
@@ -28,7 +39,7 @@
     },
     {
       "check": "raw_vm_reader_exact_bytes",
-      "status": "REPRODUCED",
+      "status": "PRIVATE_REPRODUCED",
       "command": "python3 vmtool.py decode-raw <raw-vm> <temporary-output>",
       "inputs": {
         "reader_raw_image": "b5e3b2f02ac1a9d9095c3e9bf884e0f08987936ba44479e522b8c6e5859dc241",
@@ -51,7 +62,7 @@
     },
     {
       "check": "fixed_vm_host_replay",
-      "status": "REPRODUCED",
+      "status": "PRIVATE_REPRODUCED",
       "command": "python3 vmtool.py replay-host-trace <decoded-vm> <original-host-log> --require-all-calls",
       "inputs": {
         "replay_decoded_image": "b70011b5c122c5b5282f8f4701f80d0e079398a69d4a492dce7f7bda4843b441",
@@ -73,29 +84,55 @@
       }
     },
     {
-      "check": "renamed_host_log_regression",
-      "status": "OBSERVED",
+      "check": "altered_host_negative_control",
+      "status": "NEGATIVE_CONTROL_REPRODUCED",
       "inputs": {
+        "replay_decoded_image": "b70011b5c122c5b5282f8f4701f80d0e079398a69d4a492dce7f7bda4843b441",
         "replay_host_events": "ffd26bd4ebe7b48b381e9c232ea430c99cb6fbe70c067c9b2e87e1491f21d5b9",
         "modified_host_events": "a780f8846199e17a01538139479dc512619e7a3876a1352f8933d4daf9b6a9af"
       },
       "result": {
-        "original": {
-          "invocation_start": 3,
-          "invocation_end": 3,
-          "host_call": 219
+        "status": "NEGATIVE_CONTROL_REPRODUCED",
+        "cli": {
+          "positive": {
+            "exit_code": 0,
+            "report_emitted": true,
+            "mismatch_event_sequence": null,
+            "mismatch_kind": null,
+            "ok": true,
+            "host_calls_consumed": 219,
+            "results_equal": [
+              true,
+              true,
+              true
+            ]
+          },
+          "negative": {
+            "exit_code": 3,
+            "report_emitted": false,
+            "mismatch_event_sequence": 160,
+            "mismatch_kind": "argument mismatch",
+            "ok": null,
+            "host_calls_consumed": null,
+            "results_equal": []
+          }
         },
-        "renamed": {
-          "invocation_start": 3,
-          "invocation_end": 3,
-          "host_call": 219
-        },
-        "content_differs": true
+        "first_divergence": {
+          "event_sequence": 160,
+          "host_index_zero_based": 155,
+          "host_ordinal_one_based": 156,
+          "total_host_calls": 219,
+          "method_shape_equal": true,
+          "pc_equal": true,
+          "target_equal": true,
+          "arguments_equal": false,
+          "exception_type": "HostReplayMismatch"
+        }
       }
     },
     {
       "check": "paired_type3_21_roundtrip",
-      "status": "REPRODUCED",
+      "status": "PRIVATE_REPRODUCED",
       "command": "python3 vmtool.py roundtrip-type3 <paired-mri-response> <paired-mrr-request> <temporary-output>",
       "inputs": {
         "paired_mri_response": "c9d72ad19dc5f75537cad652e31e60bc61df32485ea8c2dfdd3f92ca940caf30",

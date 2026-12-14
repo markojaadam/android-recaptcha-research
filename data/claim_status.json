@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "meaning": {
+    "PUBLIC_REPRODUCED": "property checked from published data",
+    "PRIVATE_REPRODUCED": "actual computation rerun with owner-side corpus",
+    "NEGATIVE_CONTROL_REPRODUCED": "altered strict replay rerun and first mismatch classified",
+    "RECORDED_NOT_RERUN": "historical result without complete paired rerun"
+  },
+  "claims": {
+    "published_derived_evidence_matches_corpus": "PUBLIC_REPRODUCED",
+    "fixed_build_isa_catalog": "PRIVATE_REPRODUCED",
+    "raw_vm_reader_exact_bytes": "PRIVATE_REPRODUCED",
+    "fixed_vm_host_replay": "PRIVATE_REPRODUCED",
+    "altered_host_negative_control": "NEGATIVE_CONTROL_REPRODUCED",
+    "paired_type3_21_roundtrip": "PRIVATE_REPRODUCED",
+    "trace_8187": "RECORDED_NOT_RERUN",
+    "vm_matrix_11": "RECORDED_NOT_RERUN",
+    "exact_mrr_11833": "RECORDED_NOT_RERUN"
+  }
+}
