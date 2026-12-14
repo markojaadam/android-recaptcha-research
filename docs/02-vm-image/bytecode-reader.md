@@ -1,0 +1,9 @@
+# Bytecode reader and PC units
+
+The VM has a reader layer above the raw-image transform. The external program counter is measured in **bits**, while underlying storage is a byte array. A byte at offset `n` begins at PC `8n`. The body starts at byte offset 12, PC 96. This conversion is needed for disassembly, jumps, trace matching, and host-call PC checks.
+
+The `zzaa` reader consumes a signed selector byte. Some handlers then read inline operands. The identified inline forms include ZigZag-decoded signed varints and bit-length-prefixed byte literals; integer reads use little-endian 32-bit values where specified by the handler. A seek is an aligned absolute seek in the image. A disassembler must therefore use the handler's operand schema to advance PC. Treating every selector as one byte or interpreting a signed varint as an unsigned length will desynchronize every following instruction.
+
+One fixed-build dump maps all selector bytes `-1..-89` to callable families and private variants. Some selectors are aliases of the same callable, so a table of 89 selector values corresponds to 66 semantic operations. The [catalog](../OPCODE_CATALOG.md) gives every mapped selector, inline operand type, and operation summary. The mapping is version-bound: a shuffled image may retain semantic families while changing positions or key material.
+
+Instruction tracing provided a second check on decoding. A validator compared decoded instruction PCs and operands with a captured execution and recorded 8,187 valid events across 3,017 unique PCs. That precise event stream is not paired for a fresh run in the current validation set, so the count is retained as a recorded measurement rather than an independently repeated check. The raw-image equality and 219-call replay have separate, complete checks.

@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "python": "3.12.3",
+  "network_used": false,
+  "code_sha256": {
+    "scripts/validate.py": "d3483e2468fc2aed596626b23fe36408d041a4bbada52fd238482111c0b10a03",
+    "scripts/build_evidence.py": "8cc219500914e18443b52af498683ecb75da6e6402be167b4bc72372a8e5939c",
+    "scripts/build_catalog.py": "21ef49c99e92007ea8e0845c55f04d99396d64d803b0b0ebf2bf15feae6add7f",
+    "src/recaptcha_research/cli.py": "8ef44869f393f6c00e5c0fc26e6179c4726bd179822304ae51595e21a2f60cfe"
+  },
+  "findings": [
+    {
+      "check": "fixed_build_isa_catalog",
+      "status": "REPRODUCED",
+      "inputs": {
+        "fixed_build_catalog": "34d8cd0fad974175a8a4f15fe980ee96e8a3246fd631624c61e7ecb27eaea2a6",
+        "fixed_build_semantics": "5650d5e40681dcf99645e03dfeac3c263ed3baab01c8405b50d427ee668c7518"
+      },
+      "result": {
+        "catalog_sha256": "34d8cd0fad974175a8a4f15fe980ee96e8a3246fd631624c61e7ecb27eaea2a6",
+        "semantics_sha256": "5650d5e40681dcf99645e03dfeac3c263ed3baab01c8405b50d427ee668c7518",
+        "selector_count": 89,
+        "variant_count": 66,
+        "selectors_unique": true,
+        "selector_range_complete": true,
+        "semantic_selector_coverage": true
+      }
+    },
+    {
+      "check": "raw_vm_reader_exact_bytes",
+      "status": "REPRODUCED",
+      "command": "python3 vmtool.py decode-raw <raw-vm> <temporary-output>",
+      "inputs": {
+        "reader_raw_image": "b5e3b2f02ac1a9d9095c3e9bf884e0f08987936ba44479e522b8c6e5859dc241",
+        "reader_decoded_image": "8d17f1b996309d0c63cdf1d9059ebf9f4074291f66f8456070f4fe7e6802e252"
+      },
+      "result": {
+        "exit_code": 0,
+        "decoded_sha256": "8d17f1b996309d0c63cdf1d9059ebf9f4074291f66f8456070f4fe7e6802e252",
+        "expected_sha256": "8d17f1b996309d0c63cdf1d9059ebf9f4074291f66f8456070f4fe7e6802e252",
+        "byte_equal": true,
+        "header": {
+          "length": 40282,
+          "sha256": "b5e3b2f02ac1a9d9095c3e9bf884e0f08987936ba44479e522b8c6e5859dc241",
+          "magic": "0x0005c7a6",
+          "format": "0x04b518e1",
+          "transform_parameter": "0x6fee07e0",
+          "compatible_with_documented_build": true
+        }
+      }
+    },
+    {
+      "check": "fixed_vm_host_replay",
+      "status": "REPRODUCED",
+      "command": "python3 vmtool.py replay-host-trace <decoded-vm> <original-host-log> --require-all-calls",
+      "inputs": {
+        "replay_decoded_image": "b70011b5c122c5b5282f8f4701f80d0e079398a69d4a492dce7f7bda4843b441",
+        "replay_host_events": "ffd26bd4ebe7b48b381e9c232ea430c99cb6fbe70c067c9b2e87e1491f21d5b9"
+      },
+      "result": {
+        "exit_code": 0,
+        "invocation_steps": [
+          7,
+          544,
+          19180
+        ],
+        "host_calls_consumed": 219,
+        "results_equal": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "check": "renamed_host_log_regression",
+      "status": "OBSERVED",
+      "inputs": {
+        "replay_host_events": "ffd26bd4ebe7b48b381e9c232ea430c99cb6fbe70c067c9b2e87e1491f21d5b9",
+        "modified_host_events": "a780f8846199e17a01538139479dc512619e7a3876a1352f8933d4daf9b6a9af"
+      },
+      "result": {
+        "original": {
+          "invocation_start": 3,
+          "invocation_end": 3,
+          "host_call": 219
+        },
+        "renamed": {
+          "invocation_start": 3,
+          "invocation_end": 3,
+          "host_call": 219
+        },
+        "content_differs": true
+      }
+    },
+    {
+      "check": "paired_type3_21_roundtrip",
+      "status": "REPRODUCED",
+      "command": "python3 vmtool.py roundtrip-type3 <paired-mri-response> <paired-mrr-request> <temporary-output>",
+      "inputs": {
+        "paired_mri_response": "c9d72ad19dc5f75537cad652e31e60bc61df32485ea8c2dfdd3f92ca940caf30",
+        "paired_mrr_request": "9cc4fa4f3a487333b4a07143fcb2a2d14eec35bb298424fd39e9190b25c8f15c"
+      },
+      "result": {
+        "exit_code": 0,
+        "records": 21,
+        "all_plaintexts_match": true,
+        "all_ciphertexts_match": true,
+        "independent_record_hex_comparison": true,
+        "all_wrappers_match": false,
+        "raw_vm_return_equals_container": false,
+        "rebuilt_mrr_equals_input": true,
+        "limitation": "MRR rebuild retains original protobuf layout and replaces record ciphertexts; it is not independent full-request generation."
+      }
+    },
+    {
+      "check": "trace_8187",
+      "status": "RECORDED_NOT_RERUN",
+      "reason": "The result was recorded during the investigation; a complete paired rerun remains open."
+    },
+    {
+      "check": "vm_matrix_11",
+      "status": "RECORDED_NOT_RERUN",
+      "reason": "The result was recorded during the investigation; a complete paired rerun remains open."
+    },
+    {
+      "check": "exact_mrr_11833",
+      "status": "RECORDED_NOT_RERUN",
+      "reason": "The result was recorded during the investigation; a complete paired rerun remains open."
+    }
+  ]
+}

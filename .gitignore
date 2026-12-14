@@ -1,0 +1,9 @@
+# Private research inputs are outside this Git checkout.
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+private/
+*.bin
+*.log
+*.zip
